@@ -12,6 +12,12 @@ app.use(express.json());
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY}`;
 
+const VALID_LEVELS = {
+  easy: "asan səviyyəli, sadə və əsas anlayışlara aid",
+  medium: "orta səviyyəli, bir az düşündürən",
+  hard: "çətin səviyyəli, dərin bilik və detal tələb edən",
+};
+
 if (!GEMINI_API_KEY) {
   console.warn(
     "⚠️  GEMINI_API_KEY .env faylında tapılmadı. Sorğular xəta ilə uğursuz olacaq."
@@ -19,7 +25,7 @@ if (!GEMINI_API_KEY) {
 }
 
 app.post("/api/generate-questions", async (req, res) => {
-  const { topic, count } = req.body || {};
+  const { topic, count, level } = req.body || {};
 
   if (!topic || typeof topic !== "string" || !topic.trim()) {
     return res.status(400).json({ error: "Mövzu (topic) tələb olunur." });
@@ -30,8 +36,13 @@ app.post("/api/generate-questions", async (req, res) => {
       .status(400)
       .json({ error: "count 1 ilə 20 arasında tam ədəd olmalıdır." });
   }
+  const levelKey = typeof level === "string" ? level.toLowerCase() : "medium";
+  if (!VALID_LEVELS[levelKey]) {
+    return res.status(400).json({ error: "level yalnız easy, medium və ya hard ola bilər." });
+  }
 
   const prompt = `Sən test sualları yaradan köməkçisən. Mövzu: ${topic}
+Çətinlik səviyyəsi: ${VALID_LEVELS[levelKey]}.
 ${numQuestions} ədəd çoxseçimli sual yarat. Cavabı YALNIZ JSON massivi kimi qaytar, əlavə mətn, izah, markdown kod bloku (\`\`\`) yazma. Format:
 [
   {
