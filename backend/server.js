@@ -20,7 +20,7 @@ const VALID_LEVELS = {
 
 if (!GEMINI_API_KEY) {
   console.warn(
-    "⚠️  GEMINI_API_KEY .env faylında tapılmadı. Sorğular xəta ilə uğursuz olacaq."
+    "⚠️  GEMINI_API_KEY .env faylında tapılmadı. Sorğular xəta ilə uğursuz olacaq.",
   );
 }
 
@@ -31,14 +31,20 @@ app.post("/api/generate-questions", async (req, res) => {
     return res.status(400).json({ error: "Mövzu (topic) tələb olunur." });
   }
   const numQuestions = Number(count);
-  if (!Number.isInteger(numQuestions) || numQuestions < 1 || numQuestions > 20) {
+  if (
+    !Number.isInteger(numQuestions) ||
+    numQuestions < 1 ||
+    numQuestions > 20
+  ) {
     return res
       .status(400)
       .json({ error: "count 1 ilə 20 arasında tam ədəd olmalıdır." });
   }
   const levelKey = typeof level === "string" ? level.toLowerCase() : "medium";
   if (!VALID_LEVELS[levelKey]) {
-    return res.status(400).json({ error: "level yalnız easy, medium və ya hard ola bilər." });
+    return res
+      .status(400)
+      .json({ error: "level yalnız easy, medium və ya hard ola bilər." });
   }
 
   const prompt = `Sən test sualları yaradan köməkçisən. Mövzu: ${topic}
@@ -58,7 +64,11 @@ ${numQuestions} ədəd çoxseçimli sual yarat. Cavabı YALNIZ JSON massivi kimi
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 2048,
+          responseMimeType: "application/json",
+        },
       }),
     });
 
@@ -74,7 +84,9 @@ ${numQuestions} ədəd çoxseçimli sual yarat. Cavabı YALNIZ JSON massivi kimi
     console.log("AI cavabı:", JSON.stringify(data));
 
     if (data?.error) {
-      return res.status(502).json({ error: `Model xətası: ${data.error?.message || data.error}` });
+      return res
+        .status(502)
+        .json({ error: `Model xətası: ${data.error?.message || data.error}` });
     }
 
     const textOutput = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -86,7 +98,9 @@ ${numQuestions} ədəd çoxseçimli sual yarat. Cavabı YALNIZ JSON massivi kimi
     const jsonEnd = textOutput.lastIndexOf("]");
     if (jsonStart === -1 || jsonEnd === -1 || jsonEnd < jsonStart) {
       console.error("JSON tapılmadı, model çıxışı:", textOutput);
-      return res.status(500).json({ error: "Model cavabında JSON formatı tapılmadı." });
+      return res
+        .status(500)
+        .json({ error: "Model cavabında JSON formatı tapılmadı." });
     }
     const jsonString = textOutput.slice(jsonStart, jsonEnd + 1);
 
@@ -95,7 +109,9 @@ ${numQuestions} ədəd çoxseçimli sual yarat. Cavabı YALNIZ JSON massivi kimi
       parsed = JSON.parse(jsonString);
     } catch (parseErr) {
       console.error("JSON parse xətası:", parseErr, jsonString);
-      return res.status(500).json({ error: "Model cavabı JSON kimi oxuna bilmədi." });
+      return res
+        .status(500)
+        .json({ error: "Model cavabı JSON kimi oxuna bilmədi." });
     }
 
     if (!Array.isArray(parsed)) {

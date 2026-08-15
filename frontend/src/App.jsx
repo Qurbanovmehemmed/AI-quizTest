@@ -29,7 +29,7 @@ function App() {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('https://ai-quiztest.onrender.com/api/generate-questions', {
+      const res = await fetch('http://localhost:5000/api/generate-questions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, count: Number(count), level }),
