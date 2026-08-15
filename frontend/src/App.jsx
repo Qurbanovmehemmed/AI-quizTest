@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css';
 
-const QUESTION_TIME = 10; // saniyə — cavab vermək üçün
-const REVEAL_TIME = 3; // saniyə — düzgün cavabı göstərmək üçün
+const QUESTION_TIME = 10; 
+const REVEAL_TIME = 3; 
 
 function App() {
   const [topic, setTopic] = useState('');
@@ -15,8 +15,8 @@ function App() {
   const [finished, setFinished] = useState(false);
   const [error, setError] = useState('');
 
-  const [selected, setSelected] = useState(null); // istifadəçinin seçdiyi variant
-  const [revealing, setRevealing] = useState(false); // düzgün cavab göstərilir
+  const [selected, setSelected] = useState(null); 
+  const [revealing, setRevealing] = useState(false); 
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME);
 
   const timerRef = useRef(null);
@@ -72,7 +72,6 @@ function App() {
         if (revealing) {
           goToNext();
         } else {
-          // Vaxt bitdi, cavab verilməyib → düzgün cavabı göstər
           setSelected((s) => (s === null ? -1 : s));
           setRevealing(true);
         }

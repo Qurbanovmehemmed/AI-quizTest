@@ -8,7 +8,6 @@ body {
   margin: 0;
 }
 
-/* ============ Background ============ */
 .app-bg {
   position: relative;
   min-height: 100vh;
@@ -72,7 +71,6 @@ body {
   .orb { animation: none; }
 }
 
-/* ============ Stage / Centering ============ */
 .stage {
   position: relative;
   z-index: 1;
@@ -83,7 +81,6 @@ body {
   padding: 32px 20px;
 }
 
-/* ============ Glass card ============ */
 .glass-card {
   width: 100%;
   max-width: 480px;
@@ -121,7 +118,6 @@ body {
   line-height: 1.5;
 }
 
-/* ============ Form ============ */
 .quiz-form {
   display: flex;
   flex-direction: column;
@@ -216,7 +212,6 @@ body {
   font-size: 13px;
 }
 
-/* ============ Loading ============ */
 .loading-state {
   display: flex;
   flex-direction: column;
@@ -238,7 +233,6 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* ============ Timer ============ */
 .timer-bar {
   width: 100%;
   height: 6px;
@@ -281,7 +275,6 @@ body {
   line-height: 1.4;
 }
 
-/* ============ Options ============ */
 .options {
   display: flex;
   flex-direction: column;
@@ -332,7 +325,6 @@ body {
   cursor: default;
 }
 
-/* ============ Finished ============ */
 .finished-state {
   display: flex;
   flex-direction: column;
