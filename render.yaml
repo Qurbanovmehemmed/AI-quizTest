@@ -1,0 +1,28 @@
+# Render Blueprint — "New > Blueprint" ilə repo-nu qoşsan, hər iki servis avtomatik yaranır.
+services:
+  # --- Backend (Node/Express) ---
+  - type: web
+    name: ai-quiz-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GEMINI_API_KEY
+        sync: false # Dashboard-da özün daxil edirsən
+      - key: CORS_ORIGIN
+        sync: false # Frontend-in URL-i, məs: https://ai-quiz-frontend.onrender.com
+
+  # --- Frontend (Vite statik sayt) ---
+  - type: web
+    name: ai-quiz-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # Backend-in URL-i, məs: https://ai-quiz-backend.onrender.com

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
-
 * {
   box-sizing: border-box;
 }
@@ -82,6 +80,7 @@ body {
 }
 
 .glass-card {
+  position: relative;
   width: 100%;
   max-width: 480px;
   background: rgba(255, 255, 255, 0.07);
@@ -125,15 +124,8 @@ body {
 }
 
 .field-label {
-  text-align: left !important;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(238, 240, 251, 0.6);
-  margin-bottom: 6px;
-  margin-top: 14px;
-}
-.TexT{
-  text-align: left !important;
+  display: block;
+  text-align: left;
   font-size: 12px;
   font-weight: 600;
   color: rgba(238, 240, 251, 0.6);
@@ -204,6 +196,13 @@ body {
 .quiz-form select:focus-visible {
   outline: 2px solid #22d3ee;
   outline-offset: 2px;
+}
+
+.loading-hint {
+  max-width: 320px;
+  font-size: 13px;
+  color: rgba(238, 240, 251, 0.55);
+  line-height: 1.5;
 }
 
 .error-text {
@@ -365,4 +364,26 @@ body {
   .title {
     font-size: 24px;
   }
+}
+/* ============ Səs düyməsi ============ */
+.sound-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.sound-toggle:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
 }
