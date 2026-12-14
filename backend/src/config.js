@@ -10,6 +10,10 @@ export const config = {
 
   geminiApiKey: process.env.GEMINI_API_KEY,
   geminiModel: process.env.GEMINI_MODEL || "gemini-3.6-flash",
+    geminiFallbackModels: (process.env.GEMINI_FALLBACK_MODELS || "gemini-3.5-flash-lite")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean),
 
   // Boşdursa bütün origin-lərə icazə verilir (yalnız lokal inkişaf üçün).
   corsOrigins: (process.env.CORS_ORIGIN || "")
@@ -21,7 +25,7 @@ export const config = {
   gemini: {
     attemptTimeoutMs: positiveNumber(process.env.GEMINI_ATTEMPT_TIMEOUT_MS, 20_000),
     totalTimeoutMs: positiveNumber(process.env.GEMINI_TOTAL_TIMEOUT_MS, 50_000),
-    maxAttempts: 3,
+    maxAttempts: 4,
   },
 
   // Sual yaratma qaydaları

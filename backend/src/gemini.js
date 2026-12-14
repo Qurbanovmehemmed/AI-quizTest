@@ -1,6 +1,6 @@
 import { config } from "./config.js";
 
-const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
+const RETRYABLE_STATUS = new Set([404, 429, 500, 502, 503, 504]);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -25,9 +25,9 @@ function messageForStatus(status) {
  * Tək cəhd. Hər cəhdin öz timeout-u var ki, Gemini "asılı qalanda"
  * sorğu sonsuza qədər gözləməsin.
  */
-async function attemptRequest(body, timeoutMs) {
-  const { geminiApiKey, geminiModel } = config;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent`;
+async function attemptRequest(body, model, timeoutMs) {
+  const { geminiApiKey } = config;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   let response;
   try {
@@ -73,17 +73,24 @@ export async function generateText(body) {
   const { attemptTimeoutMs, totalTimeoutMs, maxAttempts } = config.gemini;
   const deadline = Date.now() + totalTimeoutMs;
   let lastError = new GeminiError("AI-dən cavab alınmadı.");
+    const models = [config.geminiModel, ...config.geminiFallbackModels];
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const remaining = deadline - Date.now();
     if (remaining <= 1000) break;
 
     try {
-      return await attemptRequest(body, Math.min(attemptTimeoutMs, remaining));
+      return await attemptRequest(
+        body,
+        models[(attempt - 1) % models.length],
+        Math.min(attemptTimeoutMs, remaining),
+      );
     } catch (err) {
       lastError = err;
       if (!err.retryable) throw err;
-      console.warn(`Gemini cəhd ${attempt}/${maxAttempts} uğursuz oldu: ${err.message}`);
+        console.warn(
+        `Gemini [${models[(attempt - 1) % models.length]}] cəhd ${attempt}/${maxAttempts} uğursuz oldu: ${err.message}`,
+      );
     }
 
     if (attempt < maxAttempts) {
